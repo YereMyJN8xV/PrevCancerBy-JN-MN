@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrevCáncer - Prevención y Recursos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+    .hero-gradient { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+    .page { display: none; opacity: 0; transition: opacity 0.5s ease-in-out; }
+    .page.active { display: block; animation: fadeInPage 0.5s ease-in forwards; }
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.6s ease-in; }
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(20px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+    .game-card { transition: all 0.3s ease; }
+    .game-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .link { color: #2563eb; text-decoration: none; padding: 8px 12px; display: block; border-radius: 8px; transition: all 0.3s; }
+    .link:hover { background-color: #eff6ff; transform: translateX(5px); }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <a href="#" onclick="navigateTo('inicio')" class="text-blue-600 font-bold text-2xl cursor-pointer">PrevCáncer</a>
+        </div>
+        <div class="flex items-center space-x-6">
+          <a href="#" onclick="navigateTo('inicio')" class="text-gray-700 hover:text-blue-600 font-medium cursor-pointer"><i class="fas fa-home mr-1"></i>Inicio</a>
+          <a href="#" onclick="navigateTo('informacion')" class="text-gray-700 hover:text-blue-600 font-medium cursor-pointer"><i class="fas fa-book-medical mr-1"></i>Información</a>
+          <a href="#" onclick="navigateTo('minijuegos')" class="text-gray-700 hover:text-blue-600 font-medium cursor-pointer"><i class="fas fa-gamepad mr-1"></i>Minijuegos</a>
+          <a href="#" onclick="navigateTo('recursos')" class="text-gray-700 hover:text-blue-600 font-medium cursor-pointer"><i class="fas fa-link mr-1"></i>Recursos</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PÁGINA DE INICIO -->
+  <div id="inicio" class="page active">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="hero-gradient rounded-2xl p-10 text-white fade-in">
+        <h1 class="text-4xl font-bold mb-4">Bienvenido a PrevCáncer</h1>
+        <p class="text-lg">Un espacio educativo para la prevención del cáncer gástrico con información, consejos y actividades interactivas.</p>
+      </div>
+
+      <!-- Tarjetas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div class="bg-white p-6 rounded-xl shadow-md fade-in hover:shadow-xl transition-all cursor-pointer" onclick="navigateTo('informacion')">
+          <h3 class="text-xl font-semibold text-blue-700 mb-3"><i class="fas fa-bell mr-2"></i>Recordatorios</h3>
+          <p class="text-gray-600">Recibe notificaciones sobre tus chequeos médicos y hábitos saludables.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-md fade-in hover:shadow-xl transition-all cursor-pointer" onclick="navigateTo('informacion')">
+          <h3 class="text-xl font-semibold text-green-700 mb-3"><i class="fas fa-history mr-2"></i>Historial</h3>
+          <p class="text-gray-600">Lleva un registro de tus consultas, pruebas y avances en tu cuidado preventivo.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-md fade-in hover:shadow-xl transition-all cursor-pointer" onclick="navigateTo('recursos')">
+          <h3 class="text-xl font-semibold text-purple-700 mb-3"><i class="fas fa-link mr-2"></i>Recursos Útiles</h3>
+          <p class="text-gray-600">Accede a información confiable y enlaces a servicios de salud cercanos.</p>
+        </div>
+      </div>
+
+      <!-- Chatbot -->
+      <div class="mt-12 bg-white rounded-xl shadow-md p-6 fade-in">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center"><i class="fas fa-robot text-indigo-600 mr-2"></i> Consulta con IA</h2>
+        <div id="chatbox" class="h-64 overflow-y-auto bg-gray-50 p-4 rounded-lg mb-4 border"></div>
+        <div class="flex">
+          <input id="userInput" type="text" placeholder="Escribe tu consulta..." class="flex-1 px-4 py-2 border rounded-l-lg focus:outline-none" onkeypress="if(event.key==='Enter') sendMessage()">
+          <button onclick="sendMessage()" class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700">Enviar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PÁGINA DE INFORMACIÓN -->
+  <div id="informacion" class="page">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="hero-gradient rounded-2xl p-8 sm:p-12 text-white mb-8 fade-in">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4">Guía Completa de Prevención del Cáncer Gástrico</h1>
+        <p class="text-lg">Información detallada y práctica para reducir el riesgo y detectar tempranamente el cáncer gástrico</p>
+      </div>
+
+      <!-- Índice -->
+      <div class="bg-white rounded-xl p-6 shadow-md mb-8 fade-in">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center"><i class="fas fa-list-ul text-blue-600 mr-3"></i>Índice de Contenidos</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="#alimentacion" class="link">🍽️ 1. Alimentación Saludable</a>
+          <a href="#habitos" class="link">🏃 2. Hábitos de Vida</a>
+          <a href="#factores-riesgo" class="link">⚠️ 3. Factores de Riesgo</a>
+          <a href="#sintomas" class="link">❤️ 4. Síntomas y Señales</a>
+          <a href="#examenes" class="link">🩺 5. Exámenes Preventivos</a>
+          <a href="#helicobacter" class="link">🦠 6. Helicobacter Pylori</a>
+        </div>
+      </div>
+
+      <!-- Secciones -->
+      <div id="alimentacion" class="bg-white rounded-xl p-6 shadow-md mb-8 fade-in">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-utensils text-green-600 mr-2"></i>1. Alimentación Saludable</h2>
+        <div class="space-y-4 text-gray-700">
+          <p class="font-semibold text-green-700">Alimentos Recomendados:</p>
+          <ul class="list-disc pl-6">
+            <li>Aumentar consumo de frutas y verduras frescas, especialmente las de color verde oscuro y naranja.</li>
+            <li>Incluir alimentos ricos en antioxidantes como bayas, té verde y frutos secos.</li>
+            <li>Consumir pescado rico en omega-3 al menos dos veces por semana.</li>
+            <li>Preferir granos enteros y cereales integrales.</li>
+          </ul>
+          <p class="font-semibold text-red-700 mt-4">Alimentos a Evitar:</p>
+          <ul class="list-disc pl-6">
+            <li>Reducir consumo de sal, alimentos procesados y embutidos.</li>
+            <li>Evitar consumo frecuente de alimentos muy picantes o ahumados.</li>
+            <li>Limitar carnes rojas procesadas y alimentos en conserva con alto contenido de sal.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="habitos" class="bg-white rounded-xl p-6 shadow-md mb-8 fade-in">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-running text-blue-600 mr-2"></i>2. Hábitos de Vida Saludables</h2>
+        <div class="space-y-3 text-gray-700">
+          <p><strong>🚭 Evitar el tabaco:</strong> El tabaquismo duplica el riesgo de cáncer gástrico.</p>
+          <p><strong>🍷 Moderar el alcohol:</strong> El consumo excesivo de alcohol irrita el revestimiento del estómago.</p>
+          <p><strong>🏃 Actividad física regular:</strong> Realizar al menos 150 minutos de ejercicio moderado por semana.</p>
+          <p><strong>😴 Dormir bien:</strong> Mantener un horario de sueño regular de 7-8 horas diarias.</p>
+          <p><strong>🧘 Manejar el estrés:</strong> Practicar técnicas de relajación como meditación o yoga.</p>
+        </div>
+      </div>
+
+      <div id="factores-riesgo" class="bg-white rounded-xl p-6 shadow-md mb-8 fade-in">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-exclamation-triangle text-orange-600 mr-2"></i>3. Factores de Riesgo</h2>
+        <div class="grid md:grid-cols-2 gap-4 text-gray-700">
+          <div class="bg-orange-50 p-4 rounded-lg">
+            <h3 class="font-semibold text-orange-800 mb-2">Factores No Modificables:</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Antecedentes familiares de cáncer gástrico</li>
+              <li>Edad mayor a 50 años</li>
+              <li>Género masculino (mayor riesgo)</li>
+              <li>Grupo sanguíneo tipo A</li>
+            </ul>
+          </div>
+          <div class="bg-blue-50 p-4 rounded-lg">
+            <h3 class="font-semibold text-blue-800 mb-2">Factores Modificables:</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Infección por H. pylori</li>
+              <li>Dieta poco saludable</li>
+              <li>Tabaquismo y alcoholismo</li>
+              <li>Obesidad</li>
+              <li>Gastritis crónica</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="sintomas" class="bg-white rounded-xl p-6 shadow-md mb-8 fade-in">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-heartbeat text-red-600 mr-2"></i>4. Síntomas y Señales de Alerta</h2>
+        <div class="bg-red-50 p-5 rounded-lg mb-4">
+          <p class="text-red-800 font-semibold mb-3">⚠️ Consulta a tu médico si presentas:</p>
+          <ul class="list-disc pl-6 text-gray-700 space-y-2">
+            <li>Dolor abdominal persistente o molestias en la parte superior del abdomen</li>
+            <li>Pérdida de peso inexplicable</li>
+            <li>Pérdida de apetito constante</li>
+            <li>Sensación de saciedad rápida al comer</li>
+            <li>Náuseas o vómitos frecuentes, especialmente con sangre</li>
+            <li>Fatiga o debilidad constante</li>
+            <li>Heces oscuras o con sangre</li>
+            <li>Dificultad para tragar</li>
+          </ul>
+        </div>
+        <p class="text-gray-600 italic">Nota: Estos síntomas pueden ser causados por otras condiciones, pero es importante evaluarlos médicamente.</p>
+      </div>
+
+      <div id="examenes" class="bg-white rounded-xl p-6 shadow-md mb-8 fade-in">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-stethoscope text-purple-600 mr-2"></i>5. Exámenes Preventivos</h2>
+        <div class="space-y-4 text-gray-700">
+          <div class="border-l-4 border-purple-600 pl-4">
+            <h3 class="font-semibold text-lg mb-2">Endoscopía Digestiva Alta</h3>
+            <p>Es la principal prueba preventiva. Permite visualizar directamente el revestimiento del estómago y tomar muestras si es necesario. Se recomienda especialmente en pacientes con factores de riesgo.</p>
+          </div>
+          <div class="border-l-4 border-blue-600 pl-4">
+            <h3 class="font-semibold text-lg mb-2">Pruebas para H. pylori</h3>
+            <p>Incluyen prueba de aliento, análisis de sangre, heces o biopsia. La detección temprana permite tratamiento con antibióticos.</p>
+          </div>
+          <div class="border-l-4 border-green-600 pl-4">
+            <h3 class="font-semibold text-lg mb-2">Análisis de Sangre</h3>
+            <p>Pueden detectar anemia, que puede ser un signo de sangrado gástrico crónico.</p>
+          </div>
+          <p class="text-sm italic text-gray-600 mt-4">Frecuencia recomendada: Consulta con tu médico para establecer un programa de chequeos según tus factores de riesgo.</p>
+        </div>
+      </div>
+
+      <div id="helicobacter" class="bg-white rounded-xl p-6 shadow-md mb-8 fade-in">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-bacteria text-pink-600 mr-2"></i>6. Helicobacter Pylori</h2>
+        <div class="space-y-4 text-gray-700">
+          <p class="text-lg font-semibold text-pink-700">¿Qué es H. pylori?</p>
+          <p>Es una bacteria que infecta el revestimiento del estómago y puede causar gastritis crónica, úlceras y aumentar significativamente el riesgo de cáncer gástrico.</p>
+          
+          <div class="bg-pink-50 p-4 rounded-lg">
+            <p class="font-semibold mb-2">Datos importantes:</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Aproximadamente el 50% de la población mundial está infectada</li>
+              <li>La mayoría no presenta síntomas</li>
+              <li>Se transmite principalmente en la infancia</li>
+              <li>Puede detectarse mediante pruebas simples</li>
+              <li>Tiene tratamiento efectivo con antibióticos</li>
+            </ul>
+          </div>
+
+          <p class="text-lg font-semibold text-pink-700 mt-4">Tratamiento</p>
+          <p>Consiste en una combinación de antibióticos y medicamentos que reducen el ácido estomacal, generalmente durante 10-14 días. La tasa de éxito es superior al 80%.</p>
+          
+          <div class="bg-yellow-50 p-4 rounded-lg mt-4">
+            <p class="text-yellow-800 font-semibold">💡 Recomendación:</p>
+            <p class="text-gray-700">Si tienes antecedentes familiares de cáncer gástrico, consulta con tu médico sobre realizarte la prueba de H. pylori.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PÁGINA DE MINIJUEGOS -->
+  <div id="minijuegos" class="page">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="hero-gradient rounded-2xl p-8 sm:p-12 text-white mb-8 fade-in">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4"><i class="fas fa-gamepad mr-3"></i>Minijuegos Educativos sobre Cáncer</h1>
+        <p class="text-lg">Aprende sobre prevención y cuidado de la salud de forma interactiva y divertida</p>
+      </div>
+
+      <div class="mb-8">
+        <div class="flex gap-4 flex-wrap">
+          <button onclick="filterGames('todos')" class="filter-btn bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-all">Todos</button>
+          <button onclick="filterGames('cancer-gastrico')" class="filter-btn bg-white text-gray-700 px-6 py-2 rounded-full hover:bg-gray-100 transition-all">Cáncer Gástrico</button>
+          <button onclick="filterGames('prevencion')" class="filter-btn bg-white text-gray-700 px-6 py-2 rounded-full hover:bg-gray-100 transition-all">Prevención</button>
+          <button onclick="filterGames('educativo')" class="filter-btn bg-white text-gray-700 px-6 py-2 rounded-full hover:bg-gray-100 transition-all">Educativo General</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gamesContainer">
+        
+        <!-- Juego 1 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="cancer-gastrico prevencion">
+          <div class="bg-gradient-to-r from-pink-500 to-rose-500 h-32 flex items-center justify-center">
+            <i class="fas fa-stomach text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Detective del Estómago</h3>
+            <span class="inline-block bg-pink-100 text-pink-800 text-xs px-3 py-1 rounded-full mb-3">Cáncer Gástrico</span>
+            <p class="text-gray-600 text-sm mb-4">Juego interactivo donde aprendes a identificar factores de riesgo del cáncer gástrico y hábitos saludables para prevenirlo. Incluye quizzes y escenarios de decisión.</p>
+            <a href="https://www.cancerquest.org/patients/prevention-and-causes" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Jugar Ahora
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 2 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="prevencion educativo">
+          <div class="bg-gradient-to-r from-green-500 to-emerald-500 h-32 flex items-center justify-center">
+            <i class="fas fa-apple-alt text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Nutrición Anticáncer</h3>
+            <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full mb-3">Prevención</span>
+            <p class="text-gray-600 text-sm mb-4">Aprende qué alimentos ayudan a prevenir el cáncer gástrico. Crea menús saludables y descubre los superalimentos que protegen tu estómago.</p>
+            <a href="https://www.aicr.org/cancer-prevention/food-facts/" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Jugar Ahora
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 3 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="cancer-gastrico">
+          <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-32 flex items-center justify-center">
+            <i class="fas fa-bacteria text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Batalla contra H. pylori</h3>
+            <span class="inline-block bg-purple-100 text-purple-800 text-xs px-3 py-1 rounded-full mb-3">Cáncer Gástrico</span>
+            <p class="text-gray-600 text-sm mb-4">Juego educativo sobre la bacteria Helicobacter pylori. Aprende cómo se transmite, sus efectos y cómo combatirla mediante el tratamiento adecuado.</p>
+            <a href="https://www.cdc.gov/h-pylori/index.html" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Explorar
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 4 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="educativo prevencion">
+          <div class="bg-gradient-to-r from-blue-500 to-cyan-500 h-32 flex items-center justify-center">
+            <i class="fas fa-puzzle-piece text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Quiz de Prevención</h3>
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full mb-3">Educativo</span>
+            <p class="text-gray-600 text-sm mb-4">Pon a prueba tus conocimientos sobre la prevención del cáncer con preguntas interactivas. Ideal para reforzar lo aprendido sobre síntomas, factores de riesgo y hábitos saludables.</p>
+            <a href="https://www.cancer.org/cancer/risk-prevention.html" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Comenzar Quiz
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 5 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="cancer-gastrico prevencion">
+          <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-32 flex items-center justify-center">
+            <i class="fas fa-microscope text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Laboratorio Virtual</h3>
+            <span class="inline-block bg-orange-100 text-orange-800 text-xs px-3 py-1 rounded-full mb-3">Cáncer Gástrico</span>
+            <p class="text-gray-600 text-sm mb-4">Explora células gástricas en un microscopio virtual. Aprende a distinguir células sanas de células cancerosas y comprende los exámenes preventivos.</p>
+            <a href="https://www.cancerresearchuk.org/about-cancer/what-is-cancer" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Explorar Lab
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 6 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="prevencion educativo">
+          <div class="bg-gradient-to-r from-red-500 to-pink-500 h-32 flex items-center justify-center">
+            <i class="fas fa-heartbeat text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Vida Saludable Simulator</h3>
+            <span class="inline-block bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full mb-3">Prevención</span>
+            <p class="text-gray-600 text-sm mb-4">Simula tu vida diaria y toma decisiones saludables. El juego muestra cómo tus elecciones de alimentación, ejercicio y hábitos impactan tu salud gástrica a largo plazo.</p>
+            <a href="https://www.who.int/news-room/fact-sheets/detail/cancer" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Iniciar Simulación
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 7 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="cancer-gastrico">
+          <div class="bg-gradient-to-r from-teal-500 to-cyan-500 h-32 flex items-center justify-center">
+            <i class="fas fa-procedures text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Centro de Diagnóstico</h3>
+            <span class="inline-block bg-teal-100 text-teal-800 text-xs px-3 py-1 rounded-full mb-3">Cáncer Gástrico</span>
+            <p class="text-gray-600 text-sm mb-4">Aprende sobre los diferentes exámenes y procedimientos de diagnóstico del cáncer gástrico. Incluye información sobre endoscopía, biopsias y otros estudios médicos.</p>
+            <a href="https://www.mayoclinic.org/diseases-conditions/stomach-cancer/diagnosis-treatment/drc-20352443" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Aprender Más
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 8 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="educativo">
+          <div class="bg-gradient-to-r from-yellow-500 to-orange-500 h-32 flex items-center justify-center">
+            <i class="fas fa-book-reader text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Historias de Supervivencia</h3>
+            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full mb-3">Educativo</span>
+            <p class="text-gray-600 text-sm mb-4">Experiencias interactivas basadas en testimonios reales de sobrevivientes. Aprende sobre la importancia de la detección temprana y el tratamiento oportuno.</p>
+            <a href="https://www.cancer.net/cancer-types/stomach-cancer/stories" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Ver Historias
+            </a>
+          </div>
+        </div>
+
+        <!-- Juego 9 -->
+        <div class="game-card bg-white rounded-xl shadow-md overflow-hidden" data-category="prevencion">
+          <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-32 flex items-center justify-center">
+            <i class="fas fa-calendar-check text-white text-5xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Planificador de Chequeos</h3>
+            <span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full mb-3">Prevención</span>
+            <p class="text-gray-600 text-sm mb-4">Herramienta interactiva para crear tu calendario personalizado de chequeos médicos preventivos según tu edad, historial familiar y factores de riesgo.</p>
+            <a href="https://www.cancer.org/healthy/find-cancer-early/screening-recommendations-by-age.html" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all w-full text-center">
+              <i class="fas fa-play mr-2"></i>Crear Plan
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recursos Adicionales -->
+      <div class="mt-12 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Recursos Adicionales</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white p-5 rounded-lg shadow">
+            <h3 class="font-semibold text-lg mb-2 text-blue-700"><i class="fas fa-video mr-2"></i>Videos Educativos</h3>
+            <p class="text-gray-600 mb-3">Accede a contenido multimedia sobre prevención del cáncer gástrico, explicaciones médicas y testimonios.</p>
+            <a href="https://www.youtube.com/results?search_query=prevencion+cancer+gastrico+educativo" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+              Ver Videos <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+            </a>
+          </div>
+          <div class="bg-white p-5 rounded-lg shadow">
+            <h3 class="font-semibold text-lg mb-2 text-green-700"><i class="fas fa-mobile-alt mr-2"></i>Apps Móviles</h3>
+            <p class="text-gray-600 mb-3">Descarga aplicaciones que te ayudan a recordar tus chequeos, llevar un diario de síntomas y mantener hábitos saludables.</p>
+            <a href="https://www.cancer.gov/about-cancer/managing-care/track-care-mobile-app" target="_blank" class="text-green-600 hover:text-green-800 font-medium">
+              Explorar Apps <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PÁGINA DE RECURSOS -->
+  <div id="recursos" class="page">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="hero-gradient rounded-2xl p-8 sm:p-12 text-white mb-8 fade-in">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4"><i class="fas fa-link mr-3"></i>Recursos y Enlaces Útiles</h1>
+        <p class="text-lg">Información confiable, servicios de salud y apoyo para la prevención del cáncer gástrico</p>
+      </div>
+
+      <!-- Organizaciones Internacionales -->
+      <div class="bg-white rounded-xl p-6 shadow-md mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <i class="fas fa-globe text-blue-600 mr-3"></i>Organizaciones Internacionales
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="border-l-4 border-blue-500 pl-4 py-2">
+            <h3 class="font-semibold text-lg mb-2">Organización Mundial de la Salud (OMS)</h3>
+            <p class="text-gray-600 text-sm mb-2">Información global sobre prevención y control del cáncer.</p>
+            <a href="https://www.who.int/cancer/es/" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
+              Visitar sitio <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+          <div class="border-l-4 border-green-500 pl-4 py-2">
+            <h3 class="font-semibold text-lg mb-2">American Cancer Society</h3>
+            <p class="text-gray-600 text-sm mb-2">Recursos educativos y guías de prevención del cáncer gástrico.</p>
+            <a href="https://www.cancer.org/cancer/types/stomach-cancer.html" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
+              Visitar sitio <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+          <div class="border-l-4 border-purple-500 pl-4 py-2">
+            <h3 class="font-semibold text-lg mb-2">Cancer Research UK</h3>
+            <p class="text-gray-600 text-sm mb-2">Investigación e información sobre tipos de cáncer y prevención.</p>
+            <a href="https://www.cancerresearchuk.org/about-cancer/stomach-cancer" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
+              Visitar sitio <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+          <div class="border-l-4 border-red-500 pl-4 py-2">
+            <h3 class="font-semibold text-lg mb-2">National Cancer Institute</h3>
+            <p class="text-gray-600 text-sm mb-2">Instituto nacional de investigación del cáncer de EE.UU.</p>
+            <a href="https://www.cancer.gov/types/stomach" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
+              Visitar sitio <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Servicios de Salud en Perú -->
+      <div class="bg-white rounded-xl p-6 shadow-md mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <i class="fas fa-hospital text-red-600 mr-3"></i>Servicios de Salud en Perú
+        </h2>
+        <div class="space-y-4">
+          <div class="bg-red-50 p-5 rounded-lg">
+            <h3 class="font-semibold text-lg mb-2 text-red-800">Instituto Nacional de Enfermedades Neoplásicas (INEN)</h3>
+            <p class="text-gray-700 mb-2">Centro especializado en prevención, diagnóstico y tratamiento del cáncer en Perú.</p>
+            <p class="text-sm text-gray-600 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Av. Angamos Este 2520, Surquillo, Lima</p>
+            <p class="text-sm text-gray-600 mb-2"><i class="fas fa-phone mr-2"></i>Central: (01) 201-6500</p>
+            <a href="https://www.inen.sld.pe/" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+              Visitar sitio web <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+          
+          <div class="bg-blue-50 p-5 rounded-lg">
+            <h3 class="font-semibold text-lg mb-2 text-blue-800">EsSalud - Seguro Social de Salud</h3>
+            <p class="text-gray-700 mb-2">Servicios de prevención y detección temprana del cáncer para asegurados.</p>
+            <p class="text-sm text-gray-600 mb-2"><i class="fas fa-phone mr-2"></i>Central: 411-8000</p>
+            <a href="https://www.essalud.gob.pe/" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+              Visitar sitio web <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+
+          <div class="bg-green-50 p-5 rounded-lg">
+            <h3 class="font-semibold text-lg mb-2 text-green-800">Ministerio de Salud (MINSA)</h3>
+            <p class="text-gray-700 mb-2">Información sobre programas de prevención y detección temprana del cáncer.</p>
+            <p class="text-sm text-gray-600 mb-2"><i class="fas fa-phone mr-2"></i>Infosalud: 113 (gratuito)</p>
+            <a href="https://www.gob.pe/minsa" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+              Visitar sitio web <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Líneas de Ayuda -->
+      <div class="bg-white rounded-xl p-6 shadow-md mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <i class="fas fa-phone-volume text-green-600 mr-3"></i>Líneas de Ayuda y Soporte
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-5 rounded-lg">
+            <h3 class="font-semibold text-lg mb-2 text-green-700">Línea Nacional Infosalud</h3>
+            <p class="text-3xl font-bold text-green-600 mb-2">113</p>
+            <p class="text-gray-600 text-sm">Atención gratuita 24/7 para consultas de salud</p>
+          </div>
+          <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-5 rounded-lg">
+            <h3 class="font-semibold text-lg mb-2 text-blue-700">INEN - Consultas</h3>
+            <p class="text-2xl font-bold text-blue-600 mb-2">(01) 201-6500</p>
+            <p class="text-gray-600 text-sm">Información y citas en el instituto del cáncer</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guías Descargables -->
+      <div class="bg-white rounded-xl p-6 shadow-md mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <i class="fas fa-file-download text-purple-600 mr-3"></i>Guías y Material Descargable
+        </h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="border-2 border-purple-200 rounded-lg p-4 hover:border-purple-400 transition-all">
+            <i class="fas fa-file-pdf text-red-500 text-3xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Guía de Prevención</h3>
+            <p class="text-sm text-gray-600 mb-3">Manual completo sobre prevención del cáncer gástrico</p>
+            <button class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+              Descargar PDF <i class="fas fa-download ml-1"></i>
+            </button>
+          </div>
+          <div class="border-2 border-purple-200 rounded-lg p-4 hover:border-purple-400 transition-all">
+            <i class="fas fa-file-pdf text-red-500 text-3xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Recetas Saludables</h3>
+            <p class="text-sm text-gray-600 mb-3">Libro de cocina con alimentos anticáncer</p>
+            <button class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+              Descargar PDF <i class="fas fa-download ml-1"></i>
+            </button>
+          </div>
+          <div class="border-2 border-purple-200 rounded-lg p-4 hover:border-purple-400 transition-all">
+            <i class="fas fa-file-pdf text-red-500 text-3xl mb-3"></i>
+            <h3 class="font-semibold mb-2">Calendario de Chequeos</h3>
+            <p class="text-sm text-gray-600 mb-3">Planificador personalizable de exámenes</p>
+            <button class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+              Descargar PDF <i class="fas fa-download ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comunidad y Apoyo -->
+      <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+          <i class="fas fa-users text-indigo-600 mr-3"></i>Comunidad y Apoyo
+        </h2>
+        <p class="text-gray-700 mb-6">Conéctate con otros, comparte experiencias y encuentra apoyo en tu proceso de prevención y cuidado.</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-all flex items-center">
+            <i class="fas fa-comments text-blue-500 text-2xl mr-4"></i>
+            <div>
+              <h3 class="font-semibold text-gray-800">Foro de Apoyo</h3>
+              <p class="text-sm text-gray-600">Comparte y aprende de otros</p>
+            </div>
+          </a>
+          <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-all flex items-center">
+            <i class="fab fa-facebook text-blue-600 text-2xl mr-4"></i>
+            <div>
+              <h3 class="font-semibold text-gray-800">Grupo de Facebook</h3>
+              <p class="text-sm text-gray-600">Únete a nuestra comunidad</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white shadow-inner mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-6">
+        <div>
+          <h3 class="font-bold text-gray-800 mb-3">PrevCáncer</h3>
+          <p class="text-gray-600 text-sm">Educación y prevención del cáncer gástrico al alcance de todos.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3">Navegación</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" onclick="navigateTo('inicio')" class="text-gray-600 hover:text-blue-600">Inicio</a></li>
+            <li><a href="#" onclick="navigateTo('informacion')" class="text-gray-600 hover:text-blue-600">Información</a></li>
+            <li><a href="#" onclick="navigateTo('minijuegos')" class="text-gray-600 hover:text-blue-600">Minijuegos</a></li>
+            <li><a href="#" onclick="navigateTo('recursos')" class="text-gray-600 hover:text-blue-600">Recursos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3">Emergencias</h4>
+          <p class="text-gray-600 text-sm mb-2"><i class="fas fa-phone mr-2"></i>Infosalud: 113</p>
+          <p class="text-gray-600 text-sm"><i class="fas fa-ambulance mr-2"></i>SAMU: 106</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3">Síguenos</h4>
+          <div class="flex space-x-3">
+            <a href="#" class="text-gray-600 hover:text-blue-600"><i class="fab fa-facebook text-2xl"></i></a>
+            <a href="#" class="text-gray-600 hover:text-blue-400"><i class="fab fa-twitter text-2xl"></i></a>
+            <a href="#" class="text-gray-600 hover:text-pink-600"><i class="fab fa-instagram text-2xl"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t pt-6 text-center text-gray-600 text-sm">
+        <p>© 2025 PrevCáncer. Proyecto educativo sin fines de lucro.</p>
+        <p class="mt-2 text-xs text-gray-500">Este sitio no reemplaza la consulta médica profesional. Siempre consulta con tu médico.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    let chatMessages = [];
+    const GEMINI_API_KEY = 'AIzaSyAiPqRTD8AhJiPtbwD_FzI2-8r6tzQ03Rs';
+    const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+    
+    function navigateTo(pageId) {
+      // Ocultar todas las páginas
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      // Mostrar la página seleccionada
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    async function sendMessage() {
+      let input = document.getElementById("userInput").value;
+      if(input.trim() === "") return;
+      
+      let chat = document.getElementById("chatbox");
+      chatMessages.push({ type: 'user', message: input });
+      
+      // Mostrar mensaje del usuario
+      chat.innerHTML += `<div class='mb-3 flex justify-end'><div class='bg-blue-600 text-white px-4 py-2 rounded-lg max-w-xs'>${input}</div></div>`;
+      document.getElementById("userInput").value = "";
+      
+      // Mostrar indicador de escritura
+      chat.innerHTML += `<div class='mb-3 flex justify-start' id='typing-indicator'><div class='bg-gray-200 text-gray-600 px-4 py-2 rounded-lg'><i class='fas fa-circle-notch fa-spin mr-2'></i>Escribiendo...</div></div>`;
+      chat.scrollTop = chat.scrollHeight;
+      
+      try {
+        // Crear contexto especializado en prevención de cáncer gástrico
+        const systemPrompt = `Eres un asistente virtual especializado en educación y prevención del cáncer gástrico. Tu nombre es PrevCáncer-IA. 
+
+IMPORTANTE: 
+- Proporciona información clara, precisa y educativa sobre prevención del cáncer gástrico
+- Siempre recomienda consultar con un médico profesional para diagnósticos
+- Enfócate en: síntomas, factores de riesgo, alimentación saludable, H. pylori, exámenes preventivos
+- Sé empático, claro y conciso en tus respuestas (máximo 150 palabras)
+- Usa lenguaje accesible para el público general
+- Si la pregunta no está relacionada con salud o cáncer gástrico, redirige amablemente al tema principal
+
+Pregunta del usuario: ${input}`;
+
+        // Llamada a Gemini API
+        const response = await fetch(GEMINI_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-goog-api-key': GEMINI_API_KEY
+          },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: systemPrompt
+              }]
+            }],
+            generationConfig: {
+              temperature: 0.7,
+              maxOutputTokens: 300,
+              topP: 0.8,
+              topK: 40
+            }
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Error en la respuesta de la API');
+        }
+
+        const data = await response.json();
+        let botResponse = data.candidates[0].content.parts[0].text;
+        
+        // Remover el indicador de escritura
+        document.getElementById('typing-indicator').remove();
+        
+        // Mostrar respuesta de la IA
+        chatMessages.push({ type: 'bot', message: botResponse });
+        chat.innerHTML += `<div class='mb-3 flex justify-start'><div class='bg-gray-200 text-gray-800 px-4 py-2 rounded-lg max-w-md'><strong class='text-blue-600'>PrevCáncer-IA:</strong> ${botResponse}</div></div>`;
+        
+      } catch (error) {
+        console.error('Error al conectar con Gemini:', error);
+        
+        // Remover indicador de escritura si existe
+        const typingIndicator = document.getElementById('typing-indicator');
+        if (typingIndicator) typingIndicator.remove();
+        
+        // Usar respuesta de fallback
+        let fallbackResponse = getFallbackResponse(input.toLowerCase());
+        chatMessages.push({ type: 'bot', message: fallbackResponse });
+        chat.innerHTML += `<div class='mb-3 flex justify-start'><div class='bg-gray-200 text-gray-800 px-4 py-2 rounded-lg max-w-md'><strong class='text-blue-600'>PrevCáncer-IA:</strong> ${fallbackResponse}</div></div>`;
+      }
+      
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function getFallbackResponse(input) {
+      // Respuestas de respaldo si falla la API
+      if (input.includes('síntoma') || input.includes('dolor') || input.includes('molestia')) {
+        return 'Los síntomas del cáncer gástrico pueden incluir dolor abdominal, pérdida de peso inexplicable, náuseas, vómitos y fatiga constante. Si presentas estos síntomas, consulta a un médico inmediatamente para una evaluación profesional.';
+      } else if (input.includes('prevenir') || input.includes('prevención')) {
+        return 'Para prevenir el cáncer gástrico: consume frutas y verduras frescas, reduce el consumo de sal y alimentos procesados, evita el tabaco y alcohol, mantén un peso saludable y hazte chequeos regulares si tienes factores de riesgo como antecedentes familiares.';
+      } else if (input.includes('helicobacter') || input.includes('bacteria') || input.includes('pylori')) {
+        return 'H. pylori es una bacteria que infecta el estómago y aumenta significativamente el riesgo de cáncer gástrico. Puede detectarse con pruebas simples (aliento, sangre o heces) y tratarse efectivamente con antibióticos. Consulta con tu médico sobre realizar esta prueba.';
+      } else if (input.includes('examen') || input.includes('chequeo') || input.includes('endoscop')) {
+        return 'La endoscopía digestiva alta es el principal examen preventivo para detectar cáncer gástrico temprano. Se recomienda especialmente si tienes más de 45 años con factores de riesgo, antecedentes familiares o síntomas persistentes. Consulta con un gastroenterólogo.';
+      } else if (input.includes('comida') || input.includes('alimento') || input.includes('dieta')) {
+        return 'Una dieta preventiva incluye: frutas y verduras frescas (especialmente verdes y naranjas), pescado rico en omega-3, granos enteros y alimentos ricos en antioxidantes. Evita: alimentos procesados, embutidos, exceso de sal, ahumados y conservas.';
+      } else if (input.includes('hola') || input.includes('buenos') || input.includes('saludos')) {
+        return '¡Hola! Soy PrevCáncer-IA, tu asistente para prevención del cáncer gástrico. Puedo ayudarte con información sobre síntomas, prevención, alimentación saludable, factores de riesgo y exámenes preventivos. ¿En qué puedo ayudarte hoy?';
+      } else {
+        return `Gracias por tu consulta. Como asistente especializado en prevención de cáncer gástrico, puedo ayudarte con información sobre síntomas, factores de riesgo, alimentación saludable, H. pylori y exámenes preventivos. ¿Tienes alguna pregunta específica sobre estos temas?`;
+      }
+    }
+
+    function filterGames(category) {
+      const games = document.querySelectorAll('.game-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      // Actualizar estilos de botones
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white');
+        btn.classList.add('bg-white', 'text-gray-700');
+      });
+      event.target.classList.remove('bg-white', 'text-gray-700');
+      event.target.classList.add('bg-blue-600', 'text-white');
+      
+      // Filtrar juegos
+      games.forEach(game => {
+        if (category === 'todos') {
+          game.style.display = 'block';
+        } else {
+          const categories = game.getAttribute('data-category');
+          if (categories && categories.includes(category)) {
+            game.style.display = 'block';
+          } else {
+            game.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    // Inicializar la página de inicio
+    document.addEventListener('DOMContentLoaded', function() {
+      navigateTo('inicio');
+    });
+  </script>
+</body>
+</html>
